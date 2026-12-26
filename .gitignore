@@ -1,0 +1,21 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Environment & credentials (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Node / package helpers
+node_modules/
+
+# Local output snapshots (keep directory structure only)
+catalog/shop-sync/*.json
+catalog/research/*.json
+reports/*.pdf
+reports/*.docx

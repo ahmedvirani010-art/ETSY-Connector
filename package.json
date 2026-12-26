@@ -1,0 +1,12 @@
+{
+  "name": "@phonics-planet/etsy-connector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Strictly read-only Etsy Open API v3 market research and shop catalog sync for Phonics Planet.",
+  "scripts": {
+    "etsy:ping": "PYTHONPATH=src python3 -m etsy_connector ping",
+    "etsy:research": "PYTHONPATH=src python3 -m etsy_connector research",
+    "etsy:sync": "PYTHONPATH=src python3 -m etsy_connector sync",
+    "test": "PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v"
+  }
+}

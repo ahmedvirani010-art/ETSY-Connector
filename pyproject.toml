@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etsy-connector"
+version = "1.0.0"
+description = "Strictly read-only Etsy Open API v3 connector for Phonics Planet market research, shop catalog sync, and SEO compliance audits."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Phonics Planet" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+reports = [
+  "reportlab>=4.0",
+  "python-docx>=1.1",
+]
+
+[project.scripts]
+etsy-connector = "etsy_connector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
