@@ -41,13 +41,18 @@ class EtsyConfig:
     @classmethod
     def from_env(cls, environ: Mapping[str, str] | None = None) -> "EtsyConfig":
         env = environ if environ is not None else os.environ
-        raw_key = (env.get("ETSY_API_KEY") or "").strip()
+        raw_key = (
+            env.get("ETSY_RAW_API_KEY")
+            or env.get("ETSY_API_KEY")
+            or env.get("ETSY_OPENAPI_KEY")
+            or ""
+        ).strip()
         raw_secret = (env.get("ETSY_SHARED_SECRET") or "").strip()
 
         if not raw_key:
             raise MissingCredentialsError(
                 "ETSY_API_KEY is not set. Provide your Etsy keystring:shared_secret "
-                "via ETSY_API_KEY (or save it securely in environment credentials)."
+                "via ETSY_RAW_API_KEY or ETSY_API_KEY."
             )
 
         # Preserve opaque proxy-swapped tokens untouched when ETSY_SHARED_SECRET is unset.
